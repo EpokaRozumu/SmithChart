@@ -97,7 +97,7 @@ function handleArcDrawingUI(mu, mv) {
         }
         if (mouseDown) {
             shapes.push(mouseArc);
-            end_dot = mouseArcDot(mu,mv)
+            end_dot = mouseArcDot(u,v)
             shapes.push(end_dot)
             drawing_state = CHOOSING_TOOL;
             narzedzie_edycji = NIE_WYBRANO_NARZEDZIA;
