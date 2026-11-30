@@ -48,6 +48,7 @@ const okienkoImpedancja = document.getElementById("z")
 const okienkoAdmitancja = document.getElementById("y")
 const okienkoWFS = document.getElementById("WFS")
 const okienkoTekstuWyjsciowego = document.getElementById("outputtext")
+const aktualnaZmiana = document.getElementById("aktualnaZmiana")
 
 
 const ctx = canvas.getContext("2d");
@@ -240,9 +241,14 @@ function updateOutputTextbox() {
         txt += " | \n"
         nowDot = arcDot(mouseArc.centerU,mouseArc.centerV, mouseArc.radius,mouseArc.end_angle)
         lastDot = shapes[shapes.length - 1]
+        aktualnaZmiana.innerText =  howMuchChanges(lastDot,nowDot, narzedzie_edycji);
         txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+ howMuchChanges(lastDot,nowDot, narzedzie_edycji) + "\n"
         txt += " V \n"
         okienkoTekstuWyjsciowego.value = txt
+        
+    }
+    if (narzedzie_edycji==NIE_WYBRANO_NARZEDZIA) {
+            aktualnaZmiana.innerText = "-"
     }
 
 
@@ -254,13 +260,29 @@ function znak(liczba) {
         return "-"
     }
 }
+
 function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
 
     dr =   znajdzIzorezystancje(nextdot.centerU,nextdot.centerV) -znajdzIzorezystancje(dot.centerU, dot.centerV)
     dx = znajdzIzoreaktancje(nextdot.centerU,nextdot.centerV) -znajdzIzoreaktancje(dot.centerU, dot.centerV)
     dg = znajdzIzokonduktancje(nextdot.centerU, nextdot.centerV) - znajdzIzokonduktancje(dot.centerU, dot.centerV) 
     db =  znajdzIzosusceptancje(nextdot.centerU, nextdot.centerV)-znajdzIzosusceptancje(dot.centerU, dot.centerV) //z tym może być problem
-    dfaza = faza_stopnie(nextdot.centerU, nextdot.centerV) - faza_stopnie(dot.centerU, dot.centerV)
+    faza1 = angle_from_0_to_360(faza_stopnie(nextdot.centerU, nextdot.centerV))
+    faza2 =  angle_from_0_to_360(faza_stopnie(dot.centerU, dot.centerV))
+    //FIXMEEEEEE HELPPP
+    if (clockwise) {
+        [faza1,faza2] = [faza2,faza1]
+    }
+    faza2 -= faza1
+    faza1 -= faza1
+    faza2 = (360+faza2)%360
+    dfaza = faza2
+    console.log(clockwise)
+    if (!clockwise) {
+        dfaza = 360-faza2
+    } else {
+        dfaza = faza2
+    }
 
     ilosc_lambda = dfaza * (0.5/360)
     //todo: napraw zawijanie fazy... ech....
@@ -276,7 +298,7 @@ function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
     } else {
         //todo: dodaj informację o zmianie współczynnika odbicia dla transformacji linii
         //TODO: NAPRAW
-        return " Δ(∠Γ) = " + roundTo(ilosc_lambda,2) + " λ" //+ roundTo(dfaza,2) + "°"
+        return " Δl = " + roundTo(ilosc_lambda,2) + " λ "// + roundTo(dfaza,2) + "°"
     } 
 }
 function ustawNarzedzieEdycji(narzedzie) {
@@ -346,7 +368,7 @@ function draw_circular_frame() {
     ctx.fill();
 }
 function angle_from_0_to_360(angle) {//powinno zamieniać za duży lub ujemny kąt na kąt z zakresu od 0 do 360 stopni.
-    return (angle+2*Math.PI)%(2*Math.PI)
+    return (angle+360)%(360)
 }
 
 

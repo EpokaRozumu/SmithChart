@@ -91,8 +91,8 @@ function angle(x1,y1,x2,y2) {
 }
 function degrees(alpha) {
     alpha = alpha * 180/Math.PI
-    angle_from_0_to_360 = (alpha+360)%360
-    return angle_from_0_to_360
+    rad2deg = (alpha+360)%360
+    return rad2deg
 }
 function getAngleDirection(alpha_rad, beta_rad) {
     alpha = rad2degrees(alpha_rad)

@@ -35,6 +35,15 @@
       text-align: left;
       font-family: monospace;
     }
+    #aktualnaZmiana {
+      background-color: lightgreen;
+      max-width: 30%;
+      align-self: center;
+      margin: 20px auto;
+      padding: 10px;
+      border: 1px solid;
+      border-radius: 4px;
+    }
     .checkbox {
       text-align: left;
     }
@@ -62,7 +71,7 @@
 </head>
 
 <body>
-  <img id="cursorimg" src="js\kursor_x_dziura.png" alt="cursorimg" />
+  <img id="cursorimg" src="js\kursor_x_dziura.png" alt="cursorimg" hidden="true" />
   <div class="row">
     <div class="col-md-3">
       <div class="row">
@@ -105,9 +114,12 @@
       </div>
       <textarea id="outputtext" readonly>oto tekst</textarea>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-6" style="text-align: center;">
       <!-- <h3 id="uiText2" style="text-align: center;">NARZĘDZIE EDYCJI:</h3> -->
       <h3 id="uiText" style="text-align: center;">Wykres Smitha</h3>
+      <div style="text-align: center;">
+        <h4 id="aktualnaZmiana" style="text-align: center;"> - </h2>
+      </div>
 
       <canvas id="myCanvas" width="600" height="600"></canvas>
       <p id="debugInfo"></p>
@@ -152,6 +164,9 @@
     </div>
 
   </div>
+  <footer>
+    <p>Autorka: Teresa Stojek</p>
+  </footer>
 
   <script defer src="js/geometry.js"></script>
   <script defer src="js/smith-chart.js"></script>
