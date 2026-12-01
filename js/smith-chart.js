@@ -79,7 +79,7 @@ function snapUVToGrid(u,v) {
 }
 function drawSmithChart() {
     ctx.strokeStyle = "orange";
-    ctx.lineWidth=1
+    ctx.lineWidth=0.8
     if (wybranoImpedancyjny) {
         for (let i=0; i<wartosciSiatki.length; i++) {
             let r = wartosciSiatki[i];

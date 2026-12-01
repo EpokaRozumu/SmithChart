@@ -9,7 +9,7 @@
     @font-face {
     font-family: 'IBM Plex Sans';
     src: url('fonts/IBMPlexSans.woff2') format('woff2');
-    font-weight:  200;
+    font-weight:  400;
   }
 
     @font-face {
@@ -19,8 +19,8 @@
     }
 
     * {
-      text-align: center;
-      font-family:Source Code Pro;
+      text-align: left;
+      font-family:IBM Plex Sans;
       border: none;
     }
     *::selection {
@@ -39,18 +39,29 @@
       padding: 10px;
       align-self: center;
       border-radius: 10px;
+      font-size: medium;
     }
     h3 {
       font-weight: 600;
       font-size: x-large;
     }
+    h1 {
+      font-family: Source Code Pro;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      text-align: center;
 
+    }
     #outputtext {
+      margin-top:20px;
+      border-radius:10px;
+      padding-top:5px;
       resize: none;
       height:100%;
       text-align: left;
       min-width: 33ch;
       line-height: 1;
+      font-family: Source Code Pro, monospace;
     }
     #aktualnaZmiana {
       /* background-color: lightgreen; */
@@ -76,6 +87,7 @@
     }
     #column-output {
       min-width: 33ch;
+      padding-top: 60px;
     }
     #button-container {
       min-width: 15%;
@@ -90,12 +102,6 @@
     }
     .form-check-input {
       width: 20px;
-    }
-    .inline-input {
-      width: 100px;
-      padding: 3px;
-      font: inherit;
-      text-align: center;
     }
     .form-check {
         text-align: left;
@@ -156,7 +162,6 @@
 
 <body>
   <img id="cursorimg" src="js/kursor_x_dziura.png" alt="cursorimg" hidden="true" />
-  <h1>Wykres Smitha</h1>
   <div class="row">
     <div class="col-md-3" id="column-output">
       <div class="info-boxes-container">
@@ -175,7 +180,7 @@
     </div>
     <div class="col-md-6" style="text-align: center;">
       <!-- <h3 id="uiText2" style="text-align: center;">NARZĘDZIE EDYCJI:</h3> -->
-       
+         <h1>Wykres Smitha</h1>
        <div class="inline-header-items">
         <p id="uiText" style="text-align: center;">Wykres Smitha</p>
         <p id="aktualnaZmiana" hidden> - </p>
@@ -204,7 +209,7 @@
         </div>
         <div class="form-check" id="Okrag">
             <input class="form-check-input" type="checkbox" id="okrag">
-            <label>Okrąg jednostkowej<br>&nbsp;&nbsp;&nbsp;&nbsp;konduktancji</label>
+            <label>Okrąg jednostkowej konduktancji</label>
         </div>
       </div>
 

@@ -260,6 +260,13 @@ function znak(liczba) {
         return "-"
     }
 }
+function positive_angle(faza1,faza2) {
+  //o ile w prawo przesunięta jest faza2 względem faza1
+  let a = (360+faza1)%360
+  let b = (360+faza2)%360
+  let d = b - a
+  return (d+360)%360
+}
 
 function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
 
@@ -270,19 +277,7 @@ function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
     faza1 = angle_from_0_to_360(faza_stopnie(nextdot.centerU, nextdot.centerV))
     faza2 =  angle_from_0_to_360(faza_stopnie(dot.centerU, dot.centerV))
     //FIXMEEEEEE HELPPP
-    if (clockwise) {
-        [faza1,faza2] = [faza2,faza1]
-    }
-    faza2 -= faza1
-    faza1 -= faza1
-    faza2 = (360+faza2)%360
-    dfaza = faza2
-    console.log(clockwise)
-    if (!clockwise) {
-        dfaza = 360-faza2
-    } else {
-        dfaza = faza2
-    }
+    dfaza=positive_angle(faza1,faza2)
 
     ilosc_lambda = dfaza * (0.5/360)
     //todo: napraw zawijanie fazy... ech....
@@ -296,9 +291,8 @@ function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
         
         return "ΔB = "+ roundTo(db,2)
     } else {
-        //todo: dodaj informację o zmianie współczynnika odbicia dla transformacji linii
-        //TODO: NAPRAW
-        return " Δl = " + roundTo(ilosc_lambda,2) + " λ "// + roundTo(dfaza,2) + "°"
+        //TODO: WYKRYTO PROBLEM: ta funkcja nie ma dostępu do poprawnego clockwise!!!
+        return " Δl = " + roundTo(ilosc_lambda,2) + " λ " + clockwise// + roundTo(dfaza,2) + "°"
     } 
 }
 function ustawNarzedzieEdycji(narzedzie) {
@@ -432,7 +426,7 @@ function angleIndicator(x,y) {
 }
 function DrawGuideArc(arc) {
     guideArc = new Arc(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,0, 2 * Math.PI,false);//rózni się tylko początkiem i końcem
-    drawArc(guideArc, 0.5, false)
+    drawArc(guideArc, 0.9, false)
 }
 
 function isMouseOutsideCanvas() {
