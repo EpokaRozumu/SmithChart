@@ -240,8 +240,8 @@ function updateOutputTextbox() {
         txt += " | \n"
         nowDot = arcDot(mouseArc.centerU,mouseArc.centerV, mouseArc.radius,mouseArc.end_angle)
         lastDot = shapes[shapes.length - 1]
-        aktualnaZmiana.innerText =  howMuchChanges(lastDot,nowDot, narzedzie_edycji);
-        txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+ howMuchChanges(lastDot,nowDot, narzedzie_edycji) + "\n"
+        aktualnaZmiana.innerText =  howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise);
+        txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+ howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise) + "\n"
         txt += " V \n"
         okienkoTekstuWyjsciowego.value = txt
         
@@ -277,7 +277,9 @@ function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
     faza2 =  angle_from_0_to_360(faza_stopnie(dot.centerU, dot.centerV))
     //FIXMEEEEEE HELPPP
     dfaza=positive_angle(faza1,faza2)
-
+    if (clockwise==false) {
+        dfaza = (360-dfaza) *-1
+    }
     ilosc_lambda = dfaza * (0.5/360)
     //todo: napraw zawijanie fazy... ech....
     if (narzedzie_edycji==EDYCJA_IZOREAKTANCJI) {
@@ -291,7 +293,7 @@ function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
         return "ΔB = "+ roundTo(db,2)
     } else {
         //TODO: WYKRYTO PROBLEM: ta funkcja nie ma dostępu do poprawnego clockwise!!!
-        return " Δl = " + roundTo(ilosc_lambda,2) + " λ " + clockwise// + roundTo(dfaza,2) + "°"
+        return " Δl = " + roundTo(ilosc_lambda,2) + " λ "// + roundTo(dfaza,2) + "°"
     } 
 }
 function ustawNarzedzieEdycji(narzedzie) {
