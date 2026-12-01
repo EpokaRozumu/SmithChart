@@ -6,9 +6,21 @@
   <title>Smith Chart prototype</title>
 
   <style>
+    @font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('fonts/IBMPlexSans.woff2') format('woff2');
+    font-weight:  200;
+  }
+
+    @font-face {
+      font-family: 'Source Code Pro';
+      src: url('fonts/SourceCodePro.woff2') format('woff2');
+      font-weight: 300;
+    }
+
     * {
       text-align: center;
-      font-family:Calibri,sans-serif;
+      font-family:Source Code Pro;
     }
 
     canvas {
@@ -20,14 +32,18 @@
 
     button {
       margin: 10px;
+      padding: 5px;
       align-self: center;
+    }
+    h3 {
+      font-weight: 600;
     }
 
     #outputtext {
       resize: none;
       height: 400px;
       text-align: left;
-      font-family: monospace;
+      min-width: 33ch;
     }
     #aktualnaZmiana {
       background-color: lightgreen;
@@ -41,9 +57,36 @@
       text-align: left;
     }
     .col, .col-md-3, .col-md-2 {
+      padding: 10px;
       background-color:whitesmoke;
       display: flex;
       flex-direction: column;
+    }
+    #column-output {
+      min-width: 33ch;
+    }
+    #button-container {
+      min-width: 15%;
+    }
+    #outputtext {
+      font-size: small
+    }
+    .checkbox-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .inline-input {
+      width: 100px;
+      padding: 3px;
+      font: inherit;
+      text-align: center;
+    }
+    .form-check {
+        text-align: left;
+    }
+    .btn-success {
+      background-color: lightgreen;
     }
 
   .row {
@@ -53,24 +96,24 @@
       width: 100%;
   }
 
-    .tight-row {
-      padding: 0;
-      display: flex;
-      height:60px;
-    }
-    .well {
-      overflow: hidden;
-      height: 60px;
-    }
+  .tight-row {
+    padding: 0;
+    display: flex;
+    height:60px;
+  }
+  .well {
+    overflow: hidden;
+    height: 60px;
+  }
   </style>
 </head>
 
 <body>
   <img id="cursorimg" src="js/kursor_x_dziura.png" alt="cursorimg" hidden="true" />
   <div class="row">
-    <div class="col-md-3">
+    <div class="col-md-3" id="column-output">
       <div class="row">
-
+        
         <div class="col-xs-6" style="padding:0;">
           <div class="well well-sm text-center">
             <h5 id="faza">∠Γ : 90°</h5>
@@ -107,6 +150,8 @@
           </div>
         </div>
       </div>
+
+
       <textarea id="outputtext" readonly>oto tekst</textarea>
     </div>
     <div class="col-md-6" style="text-align: center;">
@@ -120,25 +165,27 @@
       <p id="debugInfo"></p>
     </div>
     <div id="button-container" class="col-md-3">
+      <div class="checkbox-container">
+        <div class="form-check" id="Impedancyjny">
+            <input class="form-check-input" type="checkbox" id="impedancyjny" checked>
+            <label class="form-check-label" for="impedancyjny">Impedancyjny</label>
+        </div>
 
-      <div class="form-check" id="Impedancyjny">
-          <input class="form-check-input" type="checkbox" id="impedancyjny" checked>
-          <label class="form-check-label" for="impedancyjny">Impedancyjny</label>
+        <div class="form-check" id="Admitancyjny">
+            <input class="form-check-input" type="checkbox" id="admitancyjny" >
+            <label class="form-check-label" for="admitancyjny">Admitancyjny</label>
+        </div>
+
+        <div class="form-check" id="Snap">
+            <input class="form-check-input" type="checkbox" id="snap">
+            <label class="form-check-label" for="snap">Przyciągaj do siatki</label>
+        </div>
+        <div class="form-check" id="Okrag">
+            <input class="form-check-input" type="checkbox" id="okrag">
+            <label>Okrąg jednostkowej<br>&nbsp;&nbsp;&nbsp;&nbsp;konduktancji</label>
+        </div>
       </div>
 
-      <div class="form-check" id="Admitancyjny">
-          <input class="form-check-input" type="checkbox" id="admitancyjny" >
-          <label class="form-check-label" for="admitancyjny">Admitancyjny</label>
-      </div>
-
-      <div class="form-check" id="Snap">
-          <input class="form-check-input" type="checkbox" id="snap">
-          <label class="form-check-label" for="snap">Przyciągaj do siatki</label>
-      </div>
-      <div class="form-check" id="Okrag">
-          <input class="form-check-input" type="checkbox" id="okrag">
-          <label class="form-check-label" for="okrag">Okrąg jednostkowej konduktancji</label>
-      </div>
 
 
 
