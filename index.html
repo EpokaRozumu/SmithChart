@@ -23,6 +23,9 @@
       font-family:Source Code Pro;
       border: none;
     }
+    *::selection {
+      background-color: lightgreen;
+    }
 
     canvas {
       background: #eeeeee;
@@ -44,9 +47,10 @@
 
     #outputtext {
       resize: none;
-      height: 400px;
+      height:100%;
       text-align: left;
       min-width: 33ch;
+      line-height: 1;
     }
     #aktualnaZmiana {
       background-color: lightgreen;
@@ -55,6 +59,7 @@
       margin: 20px auto;
       padding: 10px;
       border-radius: 10px;
+      width: 16ch;
     }
     .checkbox {
       text-align: left;
