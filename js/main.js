@@ -299,29 +299,32 @@ function ustawNarzedzieEdycji(narzedzie) {
 
 }
 
-function drawArc(a, lineWidth=3, arrow=true) {
-    //draws and arc given in u and v coordinates
-    let relativeX = (a.centerU+1)*canvasHeight/2
-    let relativeY = (-1*a.centerV+1)*canvasHeight/2
-    let relativeRadius = a.radius*canvasHeight/2
-    ctx.lineWidth = lineWidth;
-    drawArcWithArrow(relativeX, relativeY, relativeRadius,
-        a.start_angle,a.end_angle, !a.isClockwise, arrow);
-    ctx.lineWidth = 1;
-}
-function drawArcWithArrow(cx, cy, radius, startAngle, endAngle,clockwise, arrow=true) {
+function drawArc(a,lineWidth=3, arrow=true) {
+            ctx.lineWidth = lineWidth;
+
+            let cx = (a.centerU+1)*canvasHeight/2
+            let cy = (-1*a.centerV+1)*canvasHeight/2
+            let radius = a.radius*canvasHeight/2
+            let startAngle = a.start_angle
+            let endAngle = a.end_angle
+            let clockwise = !a.isClockwise
+
             //napisane razem z chatgpt
             // Rysowanie łuku
             ctx.beginPath();
-            ctx.arc(cx, cy, radius, a.beginning, a.ending, !a.clockwise);
+            ctx.arc(cx, cy, radius, startAngle, endAngle, clockwise);
             ctx.stroke();
             if (!arrow) {
                 return
             }
-            previous_fillstyle = ctx.fillStyle
-            ctx.fillStyle = ctx.strokeStyle
+            drawArrowOnArc(cx,cy,radius,startAngle,endAngle)
             // Pozycja środka łuku!!!
             //napisane razem z chatgpt
+
+}
+function drawArrowOnArc(cx,cy,radius,startAngle,endAngle,clockwise) {
+                previous_fillstyle = ctx.fillStyle
+            ctx.fillStyle = ctx.strokeStyle
             if (clockwise) {
                 [startAngle, endAngle] = [endAngle,startAngle]
             }
@@ -353,6 +356,7 @@ function drawArcWithArrow(cx, cy, radius, startAngle, endAngle,clockwise, arrow=
 
             ctx.restore();
             ctx.fillStyle = previous_fillstyle
+
 }
 function draw_circular_frame() {
     ctx.fillStyle = "white";
