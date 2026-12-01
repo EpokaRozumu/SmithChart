@@ -37,6 +37,7 @@
     }
     h3 {
       font-weight: 600;
+      font-size: x-large;
     }
 
     #outputtext {
@@ -101,10 +102,22 @@
     display: flex;
     height:60px;
   }
-  .well {
-    overflow: hidden;
-    height: 60px;
+  .inline-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-left: 5%;
   }
+  .info-boxes-container p {
+    text-align: left;
+    padding-left: 10%;
+  }
+  input {
+    width: 100px;
+    padding: 3px;
+    font: inherit;
+    text-align: center;
+
+}
   </style>
 </head>
 
@@ -112,44 +125,16 @@
   <img id="cursorimg" src="js/kursor_x_dziura.png" alt="cursorimg" hidden="true" />
   <div class="row">
     <div class="col-md-3" id="column-output">
-      <div class="row">
-        
-        <div class="col-xs-6" style="padding:0;">
-          <div class="well well-sm text-center">
-            <h5 id="faza">∠Γ : 90°</h5>
-          </div>
+      <div class="info-boxes-container">
+        <div class="inline-items" style="margin-bottom: 0;">
+            <p id="faza">∠Γ : <input type="text" value="10" readonly></p>
+            <p id="modul" >|Γ| : 0.388</p>
         </div>
-        <div class="col-xs-6" style="padding:0; margin-left:1%;">
-          <div class="well well-sm text-center">
-            <h5 id="modul">|Γ| : 0.388</h5>
-          </div>
-        
-        </div>
+        <p id="z">Z = 0.5 + 0.5i</p>
+        <p id="y">Y = 0.5 + 0.5i</p>
+        <p id="WFS">WFS = ???</p>
       </div>
-      <br>
-        <div class="row">
-        <div class="col-xs-12" style="padding:0;">
-          <div class="well well-sm text-center">
-            <h5 id="z">Z = 0.5 + 0.5i</h5>
-          </div>
-        </div>
-      </div>
-            <br>
-        <div class="row">
-        <div class="col-xs-12" style="padding:0;">
-          <div class="well well-sm text-center">
-            <h5 id="y">Y = 0.5 + 0.5i</h5>
-          </div>
-        </div>
-      </div>
-      <br>
-        <div class="row">
-        <div class="col-xs-12" style="padding:0;">
-          <div class="well well-sm text-center">
-            <h5 id="WFS">WFS = ???</h5>
-          </div>
-        </div>
-      </div>
+
 
 
       <textarea id="outputtext" readonly>oto tekst</textarea>

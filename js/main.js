@@ -186,11 +186,11 @@ function updateInfoBoxes(u,v) {
         okienkoAdmitancja.innerText = "Y = "+ g + " "+ znak(x)+ " " + Math.abs(b) + "i"
         okienkoWFS.innerText = "WFS:  " + roundTo((1+modulOdbicia)/(1-modulOdbicia),precision)
     } else {
-        okienkoFazaOdbicia.innerText = ""
-        okienkoModulOdbicia.innerText = ""
-        okienkoImpedancja.innerText = ""
-        okienkoAdmitancja.innerText = ""
-        okienkoWFS.innerText = ""
+        okienkoFazaOdbicia.innerText = "∠Γ ="
+        okienkoModulOdbicia.innerText = "|Γ| = "
+        okienkoImpedancja.innerText = "Z ="
+        okienkoAdmitancja.innerText = "Y ="
+        okienkoWFS.innerText = "WFS:"
     }
 
 
