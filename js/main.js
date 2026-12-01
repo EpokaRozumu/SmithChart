@@ -131,10 +131,8 @@ drawSmithChart();
 // rysujOsie();
 
 function highlightButtons() {
-
     for (var [name, przycisk] of Object.entries(przyciski)) {
         name_cropped = name.substring(0, name.length - 1).toLowerCase()//np izoreaktancja -> izoreaktancj
-        
         if (narzedzie_edycji.includes(name_cropped)) {
             przycisk.classList.add("btn-success")
         } else {
@@ -315,7 +313,7 @@ function drawArcWithArrow(cx, cy, radius, startAngle, endAngle,clockwise, arrow=
             //napisane razem z chatgpt
             // Rysowanie łuku
             ctx.beginPath();
-            ctx.arc(cx, cy, radius, startAngle, endAngle, clockwise);
+            ctx.arc(cx, cy, radius, a.beginning, a.ending, !a.clockwise);
             ctx.stroke();
             if (!arrow) {
                 return
@@ -323,6 +321,7 @@ function drawArcWithArrow(cx, cy, radius, startAngle, endAngle,clockwise, arrow=
             previous_fillstyle = ctx.fillStyle
             ctx.fillStyle = ctx.strokeStyle
             // Pozycja środka łuku!!!
+            //napisane razem z chatgpt
             if (clockwise) {
                 [startAngle, endAngle] = [endAngle,startAngle]
             }

@@ -20,7 +20,6 @@ class Shape {
             }
             draw(lineWidth=3) {
                 drawArc(this,lineWidth)
-
             }
         }
 class Dot extends Shape {
