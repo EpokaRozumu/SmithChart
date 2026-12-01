@@ -171,7 +171,6 @@ function faza_stopnie(u,v) {
 function updateInfoBoxes(u,v) {
     //TODO: jeśli za szybko wyjdę z wykresu, program nie ogarnie że mysz jest poza wykresem
     let isMouseNearSMithChart = (dist(UfromX(mx),VfromY(my),0,0) < 1.1)
-    console.log(isMouseNearSMithChart)
     if (isMouseNearSMithChart || (!isMouseOutsideCanvas)) {
         let precision = 3;
         okienkoFazaOdbicia.innerText = "∠Γ = " + roundTo( faza_stopnie(u,v), precision) + "°" 
@@ -473,15 +472,10 @@ function update() {
     v = VfromY(my)
     //dlaczego wychodzi nan?
     if (dist(u,v, 0, 0) > 1) { //nie ufaj globalnym zmiennym u oraz v
-        console.log("JESTEŚMY POZA KOŁEM")
-        console.log("new_u " + u + "new v " + v )
-
         let alpha = Math.atan2(u,v)
         let d = Math.sqrt(u**2 + v**2)
         u = Math.sin(alpha)
         v = Math.cos(alpha)
-
-        console.log("new_u " + u + "new v " + v + "alpha " + alpha)
     }
 
     handleSnapping()

@@ -24,9 +24,12 @@ function drawCurrentMouseArc(mu,mv) {
         okrag = {u:0, v:0, radius:radius}
     }
     mouseArc = new Arc(okrag.u, okrag.v, okrag.radius,beginning,ending,clockwise)
-    DrawGuideArc(mouseArc)
-    mouseArcDot(mu,mv)
-    drawArc(mouseArc)
+    if (narzedzie_edycji!=DODAWANIE_PUNKTU && narzedzie_edycji!="" && narzedzie_edycji!=NIE_WYBRANO_NARZEDZIA) {
+        DrawGuideArc(mouseArc)
+        mouseArcDot(mu,mv)
+        drawArc(mouseArc)
+    }
+
     
 }
 function handleArcDrawingUI(mu, mv) {
