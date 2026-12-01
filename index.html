@@ -15,12 +15,13 @@
     @font-face {
       font-family: 'Source Code Pro';
       src: url('fonts/SourceCodePro.woff2') format('woff2');
-      font-weight: 300;
+      font-weight: 400;
     }
 
     * {
       text-align: center;
       font-family:Source Code Pro;
+      border: none;
     }
 
     canvas {
@@ -32,8 +33,9 @@
 
     button {
       margin: 10px;
-      padding: 5px;
+      padding: 10px;
       align-self: center;
+      border-radius: 10px;
     }
     h3 {
       font-weight: 600;
@@ -48,11 +50,11 @@
     }
     #aktualnaZmiana {
       background-color: lightgreen;
+      text-align: left;
       max-width: 30%;
       margin: 20px auto;
       padding: 10px;
-      border: 1px solid;
-      border-radius: 4px;
+      border-radius: 10px;
     }
     .checkbox {
       text-align: left;
@@ -77,6 +79,9 @@
         flex-direction: column;
         align-items: flex-start;
     }
+    .form-check-input {
+      width: 20px;
+    }
     .inline-input {
       width: 100px;
       padding: 3px;
@@ -85,6 +90,8 @@
     }
     .form-check {
         text-align: left;
+        margin-top:  10px;
+        margin-bottom: 10px;
     }
     .btn-success {
       background-color: lightgreen;
@@ -107,10 +114,19 @@
       grid-template-columns: 1fr 1fr;
       padding-left: 5%;
   }
-  .info-boxes-container p {
+.info-boxes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+.info-boxes-container p {
     text-align: left;
     padding-left: 10%;
-  }
+    margin: 0;
+}
   input {
     width: 100px;
     padding: 3px;
@@ -143,7 +159,7 @@
       <!-- <h3 id="uiText2" style="text-align: center;">NARZĘDZIE EDYCJI:</h3> -->
       <h3 id="uiText" style="text-align: center;">Wykres Smitha</h3>
       <div style="text-align: center;">
-        <h4 id="aktualnaZmiana" style="text-align: center;"> - </h4>
+        <p id="aktualnaZmiana"> - </p>
       </div>
 
       <canvas id="myCanvas" width="600" height="600"></canvas>
