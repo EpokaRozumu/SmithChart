@@ -53,20 +53,18 @@
       line-height: 1;
     }
     #aktualnaZmiana {
-      background-color: lightgreen;
-      text-align: left;
+      /* background-color: lightgreen; */
+      text-align: center;
       max-width: 30%;
-      margin-right: auto;
-      margin-left: auto;
-      margin-bottom: none;
+      /* margin-right: auto; */
+      /* margin-left: auto; */
+      margin-top: 10px;
+      margin-bottom: 10px;
       padding: 10px;
+      border: solid 2px lightgreen;
       border-radius: 10px;
-      width: 16ch;
+      width: 100px;
     }
-    #aktualnaZmiana {
-    margin-top: 0;
-    margin-bottom: 0;
-  }
     .checkbox {
       text-align: left;
     }
@@ -124,27 +122,31 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       padding-left: 1.5%;
+      margin-bottom: 0;
   }
+.inline-header-items {
+    display: flex;
+    width: 100%;
+}
+
+.inline-header-items > :first-child {
+    flex: 0 0 75%;
+}
+
+.inline-header-items > :last-child {
+    flex: 0 0 25%;
+}
 .info-boxes-container {
     display: flex;
     flex-direction: column;
     gap: 25px;
     margin-bottom: 30px;
     margin-top: 30px;
-}
-
-.info-boxes-container p {
     text-align: left;
     padding-left: 3%;
     margin: 0;
 }
-  input {
-    width: 100px;
-    padding: 3px;
-    font: inherit;
-    text-align: center;
 
-}
   </style>
 </head>
 
@@ -153,8 +155,8 @@
   <div class="row">
     <div class="col-md-3" id="column-output">
       <div class="info-boxes-container">
-        <div class="inline-items" style="margin-bottom: 0;">
-            <p id="faza">∠Γ : <input type="text" value="10" readonly></p>
+        <div class="inline-items">
+            <p id="faza">∠Γ : </p>
             <p id="modul" >|Γ| : 0.388</p>
         </div>
         <p id="z">Z = 0.5 + 0.5i</p>
@@ -168,11 +170,15 @@
     </div>
     <div class="col-md-6" style="text-align: center;">
       <!-- <h3 id="uiText2" style="text-align: center;">NARZĘDZIE EDYCJI:</h3> -->
-      <p id="uiText" style="text-align: center;">Wykres Smitha</p>
+       <div class="inline-header-items">
+        <p id="uiText" style="text-align: center;">Wykres Smitha</p>
         <p id="aktualnaZmiana"> - </p>
+
+       </div>
 
       <canvas id="myCanvas" width="600" height="600"></canvas>
       <p id="debugInfo"></p>
+      
     </div>
     <div id="button-container" class="col-md-3">
       <div class="checkbox-container">
