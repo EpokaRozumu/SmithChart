@@ -78,7 +78,8 @@ function snapUVToGrid(u,v) {
     }
 }
 function drawSmithChart() {
-    ctx.strokeStyle = "lightgreen";
+    ctx.strokeStyle = "orange";
+    ctx.lineWidth=1
     if (wybranoImpedancyjny) {
         for (let i=0; i<wartosciSiatki.length; i++) {
             let r = wartosciSiatki[i];
@@ -96,7 +97,7 @@ function drawSmithChart() {
     }
     
     if (wybranoAdmitancyjny) {
-        ctx.strokeStyle = "orange"
+        ctx.strokeStyle = "cadetblue"
         for (let i=0; i<wartosciSiatki.length; i++) {
             let g = wartosciSiatki[i];
             let circle = okragIzokonduktancji(g);
@@ -120,6 +121,7 @@ function drawSmithChart() {
     if (wybranoOkrag) {
         ctx.strokeStyle = "hotpink"
         let ok = okragIzokonduktancji(1)
+        ctx.lineWidth = 2
         drawCircle(ok.u, ok.v, ok.radius)
     }
 
