@@ -530,6 +530,11 @@ function update() {
         }
     }
     ctx.drawImage(cursorImg,x-8,y-8)
+    if (drawing_state==CHOOSING_DIRECTION || drawing_state==CHOOSING_END) {
+        aktualnaZmiana.hidden = false;
+    } else {
+        aktualnaZmiana.hidden = true;
+    }
 
     // debugInfo.innerText = "clockwise: " + mouseArc.isClockwise + "beginning: " +Math.floor(mouseArc.start_angle*180/Math.PI) + "end: " + Math.floor(mouseArc.end_angle*180/Math.PI);
     requestAnimationFrame(update)

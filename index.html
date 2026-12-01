@@ -54,7 +54,7 @@
     }
     #aktualnaZmiana {
       /* background-color: lightgreen; */
-      text-align: center;
+      text-align: left;
       max-width: 30%;
       /* margin-right: auto; */
       /* margin-left: auto; */
@@ -133,6 +133,9 @@
     flex: 0 0 75%;
 }
 
+.inline-header-items:not(:has(> :last-child:not([hidden]))) > :first-child {
+    flex: 0 0 100%;
+}
 .inline-header-items > :last-child {
     flex: 0 0 25%;
 }
@@ -152,6 +155,7 @@
 
 <body>
   <img id="cursorimg" src="js/kursor_x_dziura.png" alt="cursorimg" hidden="true" />
+  <h1>Wykres Smitha</h1>
   <div class="row">
     <div class="col-md-3" id="column-output">
       <div class="info-boxes-container">
@@ -170,9 +174,10 @@
     </div>
     <div class="col-md-6" style="text-align: center;">
       <!-- <h3 id="uiText2" style="text-align: center;">NARZĘDZIE EDYCJI:</h3> -->
+       
        <div class="inline-header-items">
         <p id="uiText" style="text-align: center;">Wykres Smitha</p>
-        <p id="aktualnaZmiana"> - </p>
+        <p id="aktualnaZmiana" hidden> - </p>
 
        </div>
 
