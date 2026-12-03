@@ -296,7 +296,7 @@ function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
         return "ΔB = "+ roundTo(db,2)
     } else {
         //TODO: WYKRYTO PROBLEM: ta funkcja nie ma dostępu do poprawnego clockwise!!!
-        return " Δl = " + roundTo(ilosc_lambda,2) + " λ "// + roundTo(dfaza,2) + "°"
+        return " Δl = " + roundTo(ilosc_lambda,3) + " λ "// + roundTo(dfaza,2) + "°"
     } 
 }
 function ustawNarzedzieEdycji(narzedzie) {
