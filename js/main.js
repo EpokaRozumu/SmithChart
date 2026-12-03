@@ -225,7 +225,7 @@ function updateOutputTextbox() {
                     //todo: zmień podpis na inny. np. krzywa izorezystancji
                     let d = howMuchChanges(shape,nextdot, nextshape.izolinia, nextshape.clockwise);
                     txt += " | \n"
-                    txt +=" | " + nazwaPrzesuniecia(nextshape.izolinia) +" "+ d + "\n"
+                    txt +=" | " + nazwaPrzesuniecia(nextshape.izolinia) +" "+ howMuchChanges(shape,nextdot, nextshape.izolinia, nextshape.clockwise) + "\n"
                     txt += " V \n"
                 } else if ((shape.centerU = -nextshape.centerU)&&(shape.centerV = -nextshape.centerV)){//kropka za kropką jest tylko w przypadku odbicia
                     txt += " | \n"
@@ -242,7 +242,7 @@ function updateOutputTextbox() {
         lastDot = shapes[shapes.length - 1]
         let d = howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise);
         aktualnaZmiana.innerText =  d
-        txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+znak(d) + Math.abs(d) + "\n"
+        txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+d + "\n"
         txt += " V \n"
         
     }
