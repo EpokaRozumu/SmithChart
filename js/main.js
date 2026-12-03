@@ -241,12 +241,12 @@ function updateOutputTextbox() {
         aktualnaZmiana.innerText =  howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise);
         txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+ howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise) + "\n"
         txt += " V \n"
-        okienkoTekstuWyjsciowego.value = txt
         
     }
     if (narzedzie_edycji==NIE_WYBRANO_NARZEDZIA) {
             aktualnaZmiana.innerText = "-"
     }
+    okienkoTekstuWyjsciowego.value = txt
 
 
 }
