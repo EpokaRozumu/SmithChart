@@ -180,7 +180,7 @@ function updateInfoBoxes(u,v) {
         let g = roundTo(znajdzIzokonduktancje(u,v),precision)
         let b = roundTo(znajdzIzosusceptancje(u,v),precision)
         okienkoImpedancja.innerText = "Z = " + r + " "+ znak(x)+ " " + Math.abs(x) +"i"
-        okienkoAdmitancja.innerText = "Y = "+ g + " "+ znak(x)+ " " + Math.abs(b) + "i"
+        okienkoAdmitancja.innerText = "Y = "+ g + " "+ znak(b)+ " " + Math.abs(b) + "i"
         okienkoWFS.innerText = "WFS:  " + roundTo((1+modulOdbicia)/(1-modulOdbicia),precision)
     } else {
         okienkoFazaOdbicia.innerText = "∠Γ ="
