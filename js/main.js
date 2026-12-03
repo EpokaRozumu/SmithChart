@@ -228,8 +228,10 @@ function updateOutputTextbox() {
                     txt +=" | " + nazwaPrzesuniecia(nextshape.izolinia) +" "+ howMuchChanges(shape,nextdot, nextshape.izolinia, nextshape.clockwise) + "\n"
                     txt += " V \n"
                 } else if ((shape.centerU = -nextshape.centerU)&&(shape.centerV = -nextshape.centerV)){//kropka za kropką jest tylko w przypadku odbicia
+                    
+                    
                     txt += " | \n"
-                    txt +=" | " + "odbicie" + "\n"
+                    txt +=" | " + "Z ←→ Y" + "\n"
                     txt += " V \n"
                 }
             }
