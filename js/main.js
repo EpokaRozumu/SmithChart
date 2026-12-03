@@ -213,7 +213,8 @@ function updateOutputTextbox() {
             txt += "(" + shape.name + ") "
             let u = shape.centerU
             let v = shape.centerV
-            txt += ("Z = " +roundTo(znajdzIzorezystancje(u,v),precision) + " + " + roundTo(znajdzIzoreaktancje(u,v),precision) +"i")
+            let x =roundTo(znajdzIzoreaktancje(u,v),precision)
+            txt += ("Z = " +roundTo(znajdzIzorezystancje(u,v),precision) + " " + znak(x) + " " +Math.abs(x) +"i")
             txt += "\n"
             if ((i+1)<shapes.length) {
                 //linia między punktami
@@ -222,8 +223,9 @@ function updateOutputTextbox() {
                 if (nextshape instanceof Arc && ((i+1)<shapes.length)) {
                     let nextdot = shapes[i+2]
                     //todo: zmień podpis na inny. np. krzywa izorezystancji
+                    let d = howMuchChanges(shape,nextdot, nextshape.izolinia, nextshape.clockwise);
                     txt += " | \n"
-                    txt +=" | " + nazwaPrzesuniecia(nextshape.izolinia) +" "+ howMuchChanges(shape,nextdot, nextshape.izolinia, nextshape.clockwise) + "\n"
+                    txt +=" | " + nazwaPrzesuniecia(nextshape.izolinia) +" "+ d + "\n"
                     txt += " V \n"
                 } else if ((shape.centerU = -nextshape.centerU)&&(shape.centerV = -nextshape.centerV)){//kropka za kropką jest tylko w przypadku odbicia
                     txt += " | \n"
@@ -238,8 +240,9 @@ function updateOutputTextbox() {
         txt += " | \n"
         nowDot = arcDot(mouseArc.centerU,mouseArc.centerV, mouseArc.radius,mouseArc.end_angle)
         lastDot = shapes[shapes.length - 1]
-        aktualnaZmiana.innerText =  howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise);
-        txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+ howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise) + "\n"
+        let d = howMuchChanges(lastDot,nowDot, narzedzie_edycji,clockwise);
+        aktualnaZmiana.innerText =  d
+        txt +=" | " + nazwaPrzesuniecia(narzedzie_edycji) +" "+znak(d) + Math.abs(d) + "\n"
         txt += " V \n"
         
     }
@@ -317,7 +320,7 @@ function drawArc(a,lineWidth=3, arrow=true) {
             if (!arrow) {
                 return
             }
-            drawArrowOnArc(cx,cy,radius,startAngle,endAngle)
+            drawArrowOnArc(cx,cy,radius,startAngle,endAngle,clockwise)
             // Pozycja środka łuku!!!
             //napisane razem z chatgpt
 
