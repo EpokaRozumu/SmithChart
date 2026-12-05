@@ -443,7 +443,9 @@ function DrawGuideArc(arc) {
     if (mouseArc.radius==Infinity) {
         guideArc = new Arc(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,-1,1,false)
     }
-    drawArc(guideArc, 0.9, false)
+    // ctx.lineWidth=0.9
+    guideArc.draw(0.9,false)
+    // drawArc(guideArc, 0.9, false)
 }
 
 function isMouseOutsideCanvas() {

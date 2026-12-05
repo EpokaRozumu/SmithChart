@@ -18,9 +18,9 @@ class Shape {
                 this.isClockwise = isClockwise;
                 this.izolinia = narzedzie_edycji;
             }
-            draw(lineWidth=3) {
+            draw(lineWidth=3,arrow=true) {
                 if (this.radius < 367452885446895) {
-                    drawArc(this,lineWidth)
+                    drawArc(this,lineWidth,arrow)
                 } else {
                     line(this.start_angle,0,this.end_angle,0,lineWidth)
                 }
