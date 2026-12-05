@@ -440,6 +440,9 @@ function angleIndicator(x,y) {
 }
 function DrawGuideArc(arc) {
     guideArc = new Arc(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,0, 2 * Math.PI,false);//rózni się tylko początkiem i końcem
+    if (mouseArc.radius==Infinity) {
+        guideArc = new Arc(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,-1,1,false)
+    }
     drawArc(guideArc, 0.9, false)
 }
 
@@ -606,7 +609,13 @@ function draw_dot(u,v,r=4) {
 }
 function mouseArcDot(mu,mv) {
     alpha = get_angle(mu,mv,narzedzie_edycji, mouseArc.radius)
-    let dot = arcDot(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,alpha)
+    let dot
+    if (mouseArc.radius==Infinity) {
+        dot = new Dot(alpha,0)
+    } else {
+        dot = arcDot(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,alpha)
+
+    }
     dot.draw()
     return dot
 }
