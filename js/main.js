@@ -396,11 +396,11 @@ function drawLittleSquare(x, y, color) {
 //     ctx.fillStyle = "white";
 // }
 
-function get_angle(mu,mv,narzedzie_edycji, radius){
-    if (radius==Infinity) {
+function get_angle(mu,mv,narzedzie_edycji){
+    ////jeśli łuk jest prostą, beginning będzie oznaczać u1, a ending - u2.
+    if ((narzedzie_edycji==EDYCJA_IZOREAKTANCJI || narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI)&& (mv==0)) {
         return mu
     }
-    ////jeśli łuk jest prostą, beginning będzie oznaczać u1, a ending - u2.
     if (narzedzie_edycji==EDYCJA_IZOREAKTANCJI) {
         return angle(1, 1/reactance,mu,mv)
     } else if (narzedzie_edycji==EDYCJA_IZOREZYSTANCJI) {
@@ -610,7 +610,7 @@ function draw_dot(u,v,r=4) {
 function mouseArcDot(mu,mv) {
     alpha = get_angle(mu,mv,narzedzie_edycji, mouseArc.radius)
     let dot
-    if (mouseArc.radius==Infinity) {
+    if ((narzedzie_edycji==EDYCJA_IZOREAKTANCJI||narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI)&&roundTo(mv,4)==0) {
         dot = new Dot(alpha,0)
     } else {
         dot = arcDot(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,alpha)
