@@ -24,6 +24,7 @@ function drawCurrentMouseArc(mu,mv) {
         okrag = {u:0, v:0, radius:radius}
     }
     mouseArc = new Arc(okrag.u, okrag.v, okrag.radius,beginning,ending,clockwise)
+    
     if (narzedzie_edycji!=DODAWANIE_PUNKTU && narzedzie_edycji!="" && narzedzie_edycji!=NIE_WYBRANO_NARZEDZIA) {
         DrawGuideArc(mouseArc)
         mouseArcDot(mu,mv)
@@ -55,7 +56,7 @@ function handleArcDrawingUI(mu, mv) {
     }
     if (drawing_state==CHOOSING_TOOL) {
         if (narzedzie_edycji != NIE_WYBRANO_NARZEDZIA) {//jeśli wciśnięto jakiś przycik który ustawił stan narzędzia
-            beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji)
+            beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji,mouseArc.radius)
             if (narzedzie_edycji == ODBICIE) {
                 shapes.push(new Dot(-chosen_point_u, -chosen_point_v))
                 chosen_point_u =-chosen_point_u
@@ -75,8 +76,8 @@ function handleArcDrawingUI(mu, mv) {
     }
 
     if (drawing_state == CHOOSING_DIRECTION) {
-        beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji)
-        ending = get_angle(mu,mv,narzedzie_edycji)
+        beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji,mouseArc.radius)
+        ending = get_angle(mu,mv,narzedzie_edycji,mouseArc.radius)
         //fixme: każdy ma słaby punkt zawijania...
         //na pewno działa beginning=0, ending=0, getAngleDirection(beginning,ending)
         if (narzedzie_edycji == EDYCJA_IZOREZYSTANCJI ) {
@@ -91,8 +92,8 @@ function handleArcDrawingUI(mu, mv) {
     }
     if (drawing_state == CHOOSING_END) {
         //UWAGA, dla izoREAktancji nie ma etapu wybierania kierunku
-        beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji)
-        ending = get_angle(mu,mv, narzedzie_edycji);
+        beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji, mouseArc.radius)
+        ending = get_angle(mu,mv, narzedzie_edycji,mouseArc.radius);
         if (narzedzie_edycji==EDYCJA_IZOREAKTANCJI) {
             clockwise = getAngleDirection(beginning,ending)
         } else if (narzedzie_edycji == EDYCJA_IZOSUSCEPTANCJI) {

@@ -26,7 +26,7 @@ class Shape {
                 drawArc(this,lineWidth)
                 } else {
                     console.log("Teraz narysuj linię")
-                    line(0.5,0,-0.5,0,2)
+                    line(beginning,0,ending,0,2)
                 }
             }
         }
