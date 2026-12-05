@@ -19,10 +19,10 @@ class Shape {
                 this.izolinia = narzedzie_edycji;
             }
             draw(lineWidth=3) {
-                if (this.radius < Infinity) {
-                drawArc(this,lineWidth)
+                if (this.radius < 367452885446895) {
+                    drawArc(this,lineWidth)
                 } else {
-                    line(this.start_angle,0,this.end_angle,0,2)
+                    line(this.start_angle,0,this.end_angle,0,lineWidth)
                 }
             }
         }

@@ -19,7 +19,8 @@ przyciski["Odczyt"] = document.getElementById("Odczyt");
 
 var wybranoImpedancyjny = true;
 var wybranoAdmitancyjny 
-var wybranoSnapping
+var wybranoSnapping = document.querySelector("#Snap input").checked
+
 var wybranoOkrag
 
 window.addEventListener('pageshow', () => {//reset checkboxes on page refresh by chatgpt
@@ -35,7 +36,6 @@ document.querySelector("#Impedancyjny input").addEventListener("change", functio
 document.querySelector("#Admitancyjny input").addEventListener("change", function() {
     wybranoAdmitancyjny = this.checked;
 });
-
 document.querySelector("#Snap input").addEventListener("change", function() {
     wybranoSnapping = this.checked;
 });
