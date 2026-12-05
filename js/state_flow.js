@@ -94,24 +94,31 @@ function handleArcDrawingUI(mu, mv) {
         //UWAGA, dla izoREAktancji nie ma etapu wybierania kierunku
         beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji, mouseArc.radius)
         //co zrobić jeżeli początek jest zapisany za pomocą kąta a koniec - za pomocą u ?
-        if ((narzedzie_edycji==EDYCJA_IZOREAKTANCJI || narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI)&& (roundTo(mv,4)==0)) {//jeżeli kolejny punkt będzie leżał na osi u, a narzędzie edycji jest takie, że będzie to linia prosta
-            beginning = chosen_point_u
-        }
         ending = get_angle(mu,mv, narzedzie_edycji,mouseArc.radius);
+        
+        if ((narzedzie_edycji==EDYCJA_IZOREAKTANCJI || narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI)&& (roundTo(chosen_point_v,4)==0)) {//jeżeli kolejny punkt będzie leżał na osi u, a narzędzie edycji jest takie, że będzie to linia prosta
+            beginning = chosen_point_u
+            ending = mu
+            //fixme: jeśli nie klikam na poziomą linię, koniec jest poza ekranem.
+        }
         if (narzedzie_edycji==EDYCJA_IZOREAKTANCJI) {
             clockwise = getAngleDirection(beginning,ending)
         } else if (narzedzie_edycji == EDYCJA_IZOSUSCEPTANCJI) {
             clockwise = getAngleDirection(beginning+Math.PI,ending+Math.PI)
         }
         if (mouseDown) {
-            shapes.push(mouseArc);//wygląda na to, ze mouseArc jest dobry..
             end_dot = mouseArcDot(u,v)
-            shapes.push(end_dot)
-            drawing_state = CHOOSING_TOOL;
-            narzedzie_edycji = NIE_WYBRANO_NARZEDZIA;
-            chosen_point_u = shapes[shapes.length-1].centerU
-            chosen_point_v = shapes[shapes.length-1].centerV
-            setAllImpedanceVariables(chosen_point_u,chosen_point_v)
+            console.log(!end_dot.centerU.isNull && !end_dot.centerV.isNull)
+            if (!end_dot.centerU.isNull && !end_dot.centerV.isNull) {
+                shapes.push(mouseArc);
+                shapes.push(end_dot)
+                drawing_state = CHOOSING_TOOL;
+                narzedzie_edycji = NIE_WYBRANO_NARZEDZIA;
+                chosen_point_u = shapes[shapes.length-1].centerU
+                chosen_point_v = shapes[shapes.length-1].centerV
+                setAllImpedanceVariables(chosen_point_u,chosen_point_v)
+            }
+
             mouseDown = false
             
         }
