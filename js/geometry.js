@@ -13,13 +13,21 @@ class Shape {
             constructor(centerU,centerV,radius,start_angle,end_angle,isClockwise) {
                 super(centerU,centerV)
                 this.radius = radius;
+                if (this.radius == Infinity) {
+                    console.log("creating a linie")
+                }
                 this.start_angle = start_angle;
                 this.end_angle = end_angle;
                 this.isClockwise = isClockwise;
                 this.izolinia = narzedzie_edycji;
             }
             draw(lineWidth=3) {
+                if (this.radius < Infinity) {
                 drawArc(this,lineWidth)
+                } else {
+                    console.log("Teraz narysuj linię")
+                    line(0.5,0,-0.5,0,2)
+                }
             }
         }
 class Dot extends Shape {

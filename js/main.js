@@ -314,7 +314,7 @@ function drawArc(a,lineWidth=3, arrow=true) {
             let endAngle = a.end_angle
             let clockwise = !a.isClockwise
 
-            //napisane razem z chatgpt
+
             // Rysowanie łuku
             ctx.beginPath();
             ctx.arc(cx, cy, radius, startAngle, endAngle, clockwise);
@@ -328,6 +328,7 @@ function drawArc(a,lineWidth=3, arrow=true) {
 
 }
 function drawArrowOnArc(cx,cy,radius,startAngle,endAngle,clockwise) {
+            //napisane razem z chatgpt
                 previous_fillstyle = ctx.fillStyle
             ctx.fillStyle = ctx.strokeStyle
             if (clockwise) {
