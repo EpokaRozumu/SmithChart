@@ -10,8 +10,8 @@ function znajdzIzorezystancje(u,v) {
     return ans;
 }
 function znajdzIzoreaktancje(u,v) {
-    //(1-u)**2 = 1-2u + u**2
-    return (2*v)/((u-1)**2+v**2);
+    let ans = (2*v)/((u-1)**2+v**2)
+    return ans;
 }
 function znajdzIzosusceptancje(u,v) {
     let susceptance = znajdzIzoreaktancje(-1*u,-1*v)

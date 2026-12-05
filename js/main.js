@@ -256,7 +256,7 @@ function updateOutputTextbox() {
 
 }
 function znak(liczba) {
-    if (liczba > 0) {
+    if (liczba >= 0) {
         return "+"
     } else {
         return "-"
