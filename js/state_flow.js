@@ -99,7 +99,6 @@ function handleArcDrawingUI(mu, mv) {
         if ((narzedzie_edycji==EDYCJA_IZOREAKTANCJI || narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI)&& (roundTo(chosen_point_v,4)==0)) {//jeżeli kolejny punkt będzie leżał na osi u, a narzędzie edycji jest takie, że będzie to linia prosta
             beginning = chosen_point_u
             ending = mu
-            //fixme: jeśli nie klikam na poziomą linię, koniec jest poza ekranem.
         }
         if (narzedzie_edycji==EDYCJA_IZOREAKTANCJI) {
             clockwise = getAngleDirection(beginning,ending)

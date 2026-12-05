@@ -610,8 +610,8 @@ function draw_dot(u,v,r=4) {
 function mouseArcDot(mu,mv) {
     alpha = get_angle(mu,mv,narzedzie_edycji, mouseArc.radius)
     let dot
-    if ((narzedzie_edycji==EDYCJA_IZOREAKTANCJI||narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI)&&roundTo(mv,4)==0) {
-        dot = new Dot(alpha,0)
+    if ((narzedzie_edycji==EDYCJA_IZOREAKTANCJI || narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI)&& (roundTo(chosen_point_v,4)==0)) {
+        dot = new Dot(mu,0)
     } else {
         dot = arcDot(mouseArc.centerU,mouseArc.centerV,mouseArc.radius,alpha)
 
