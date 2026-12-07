@@ -40,18 +40,18 @@ class Dot extends Shape {
     }
     draw() {
         let r = 4
-        // if (this.centerU == chosen_point_u && this.centerV == chosen_point_v) {
-        //     r = 10
-        // }
+        if (this.centerU == chosen_point_u && this.centerV == chosen_point_v) {
+            r = 10
+        }
         draw_dot(this.centerU,this.centerV, r)
     }
     draw_name() {
-        // let prevFillstyle = ctx.fillStyle
-        // ctx.fillStyle = "black"
+        let prevFillstyle = ctx.fillStyle
+        ctx.fillStyle = "black"
         let dy = -5
         let dx = 5
-        // ctx.fillText(this.name, XfromU(this.centerU)+dx, YfromV(this.centerV)+dy)
-        // ctx.fillStyle = prevFillstyle
+        ctx.fillText(this.name, XfromU(this.centerU)+dx, YfromV(this.centerV)+dy)
+        ctx.fillStyle = prevFillstyle
     }
 }
 function line(u1,v1,u2,v2, lineWidth=2) {
