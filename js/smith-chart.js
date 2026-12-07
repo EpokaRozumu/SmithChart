@@ -6,22 +6,18 @@
 //todo: przetestuj dla różnych punktów czy te funkcje zawsze dają dobre odpowiedzi
 
 function znajdzIzorezystancje(u,v) {
-    let ans = -(u**2+v**2-1)/(u**2-2*u+v**2+1)//chyba działa
-    return ans;
+    return -(u**2+v**2-1)/(u**2-2*u+v**2+1)
 }
 function znajdzIzoreaktancje(u,v) {
-    let ans = (2*v)/((u-1)**2+v**2)
-    return ans;
+    return (2*v)/((u-1)**2+v**2)
 }
 function znajdzIzosusceptancje(u,v) {
-    let susceptance = znajdzIzoreaktancje(-1*u,-1*v)
-    return susceptance
+    return znajdzIzoreaktancje(-1*u,-1*v)
 }
 function znajdzIzokonduktancje(u,v) {
-    let g = znajdzIzorezystancje(-1*u,v*-1)//dla elegancji dać -1v
-    return g;
+    return znajdzIzorezystancje(-1*u,v*-1)
 }
-function okragIzorezystancji(r) {//rysuje jedną izorezystancję
+function okragIzorezystancji(r) {
     var u = r/(r+1)
     var v = 0
     var radius = 1/(r+1)
