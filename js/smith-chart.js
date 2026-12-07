@@ -113,11 +113,11 @@ function drawSmithChart() {
         }
     }
     //pozioma linia
-    ctx.beginPath();
-    ctx.moveTo(0, canvasHeight/2);
-    ctx.lineTo(canvasWidth,canvasHeight/2);
-    ctx.closePath();
-    ctx.stroke();
+    // ctx.beginPath();
+    // ctx.moveTo(0, canvasHeight/2);
+    // ctx.lineTo(canvasWidth,canvasHeight/2);
+    // ctx.closePath();
+    // ctx.stroke();
     if (wybranoOkrag) {
         ctx.strokeStyle = "hotpink"
         let ok = okragIzokonduktancji(1)
