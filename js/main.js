@@ -198,7 +198,7 @@ function nazwaPrzesuniecia(narzedzie_edycji) {
     if (narzedzie_edycji in [DODAWANIE_PUNKTU, EDYCJA_WYDLUZANIA, ODCZYT]) {
         return narzedzie_edycji
     } else if (narzedzie_edycji==ODBICIE){
-        return "Z → Y"
+        return "Z <=> Y"
     } else if (narzedzie_edycji==EDYCJA_WYDLUZANIA) {
         return "transformacja"
     } {

@@ -9,8 +9,8 @@ function drawCurrentMouseArc(mu,mv) {
     }
     let okrag = {}
     if (narzedzie_edycji==ODBICIE) {
-        draw_dot(mu,mv)
-        draw_dot(-mu,-mv)
+        draw_dot(chosen_point_u,chosen_point_v)
+        draw_dot(-chosen_point_u,-chosen_point_v)
         return
     } else if (narzedzie_edycji==EDYCJA_IZOREZYSTANCJI ) {
         okrag = okragIzorezystancji(r)
@@ -54,20 +54,20 @@ function handleArcDrawingUI(mu, mv) {
             mouseDown = false
         }
     }
+    if (narzedzie_edycji == ODBICIE) {
+        odczytAdmitancji = !odczytAdmitancji
+        drawing_state = CHOOSING_TOOL;
+        narzedzie_edycji = NIE_WYBRANO_NARZEDZIA
+        shapes.push(new Dot(-chosen_point_u, -chosen_point_v))
+        chosen_point_u = -chosen_point_u
+        chosen_point_v = -chosen_point_v
+        setAllImpedanceVariables(chosen_point_u,chosen_point_v)
+
+        return
+    }
     if (drawing_state==CHOOSING_TOOL) {
         if (narzedzie_edycji != NIE_WYBRANO_NARZEDZIA) {//jeśli wciśnięto jakiś przycik który ustawił stan narzędzia
             beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji,mouseArc.radius)
-            if (narzedzie_edycji == ODBICIE) {
-                odczytAdmitancji = !odczytAdmitancji
-                drawing_state = CHOOSING_TOOL;
-                narzedzie_edycji = NIE_WYBRANO_NARZEDZIA
-                shapes.push(new Dot(-chosen_point_u, -chosen_point_v))
-                chosen_point_u =-chosen_point_u
-                chosen_point_v = -chosen_point_v
-                setAllImpedanceVariables(chosen_point_u,chosen_point_v)
-
-                return
-            }
             if (narzedzie_edycji==EDYCJA_IZOREZYSTANCJI || narzedzie_edycji==EDYCJA_IZOKONDUKTANCJI || narzedzie_edycji==EDYCJA_WYDLUZANIA) {
                 drawing_state = CHOOSING_DIRECTION
             } else if (narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI || narzedzie_edycji==EDYCJA_IZOREAKTANCJI){
