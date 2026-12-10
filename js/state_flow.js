@@ -58,6 +58,7 @@ function handleArcDrawingUI(mu, mv) {
         if (narzedzie_edycji != NIE_WYBRANO_NARZEDZIA) {//jeśli wciśnięto jakiś przycik który ustawił stan narzędzia
             beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji,mouseArc.radius)
             if (narzedzie_edycji == ODBICIE) {
+                odczytAdmitancji = !odczytAdmitancji
                 shapes.push(new Dot(-chosen_point_u, -chosen_point_v))
                 chosen_point_u =-chosen_point_u
                 chosen_point_v = -chosen_point_v

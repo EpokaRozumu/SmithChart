@@ -3,9 +3,15 @@ class Shape {
     constructor(centerU,centerV) {
         this.centerU = centerU
         this.centerV = centerV
+        this.odczytAdmitancji = odczytAdmitancji//PRZECZYTAJ GLOBALNĄ ZMIENNĄ
     }
     draw() {
-        console.log("Próba narysowania obiektu klasy Shape");
+        // console.log("Próba narysowania obiektu klasy Shape");
+        if (this.odczytAdmitancji) {
+            ctx.strokeStyle = 'cyan'
+        } else {
+            ctx.strokeStyle = 'red'
+        }
     }
 }
         class Arc extends Shape{
@@ -19,6 +25,7 @@ class Shape {
                 this.izolinia = narzedzie_edycji;
             }
             draw(lineWidth=3,arrow=true) {
+                super.draw()
                 if (this.radius < 367452885446895) {
                     drawArc(this,lineWidth,arrow)
                 } else {
@@ -39,6 +46,7 @@ class Dot extends Shape {
         // czy dodać informację o impedancji??
     }
     draw() {
+        super.draw()
         let r = 4
         if (this.centerU == chosen_point_u && this.centerV == chosen_point_v) {
             r = 10

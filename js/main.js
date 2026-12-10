@@ -108,7 +108,7 @@ const CHOOSING_DIRECTION = "Kliknij, by wybrać kierunek krzywej";
 const CHOOSING_END = "Kliknij, by zaznaczyć koniec krzywej";
 var drawing_state = CHOOSING_TOOL ;
 
-
+var odczytAdmitancji = false;
 var r = 0.5;
 var reactance = 0.5;
 var g = 0.5;
@@ -604,7 +604,7 @@ function draw_dot(u,v,r=4) {
     let previous_fillstyle = ctx.fillStyle
     ctx.beginPath();
     ctx.arc(XfromU(u),YfromV(v),r,0,2*Math.PI);
-    ctx.fillStyle = "red";
+    ctx.fillStyle = ctx.strokeStyle
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = previous_fillstyle
