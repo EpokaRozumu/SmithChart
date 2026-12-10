@@ -472,8 +472,16 @@ function handleSnapping() {
         let snapped_im = snapUVToGrid(u,v)
         
         if (wybranoImpedancyjny && !wybranoAdmitancyjny) {
-            u = snapped_im.u
-            v = snapped_im.v
+            let snapped_okrag = snapUVtoCircle(u,v)
+            if ((!wybranoOkrag) || (dist(u,v,snapped_im.u,snapped_im.v) < dist(u,v,snapped_okrag.u,snapped_okrag.v))) {
+                u = snapped_im.u
+                v = snapped_im.v
+            } else {
+                u = snapped_okrag.u
+                v = snapped_okrag.v
+            }
+
+
         } else if (wybranoAdmitancyjny && !wybranoImpedancyjny)  {
             u = snapped_ad.u
             v = snapped_ad.v

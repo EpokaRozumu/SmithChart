@@ -76,7 +76,12 @@ function snapUVtoCircle(u,v){
     //do koła jednostkowej konduktancji
     let circle = okragIzokonduktancji(1)
     intersections = circleIntersections(circle.u, circle.v, circle.radius,mouseArc.centerU, mouseArc.centerV, mouseArc.radius)
-    
+    if (intersections.length==0) {
+        return {u:u, v:v}
+    }
+    if (intersections.length ==1) {
+        return intersections[0]
+    }
     if (dist(intersections[0].u, intersections[0].v,u,v) < dist(intersections[1].u, intersections[1].v,u,v) ) {
         return intersections[0]
     } else {
