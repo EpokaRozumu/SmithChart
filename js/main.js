@@ -71,6 +71,7 @@ document.addEventListener("keydown", function(event) {
 
         chosen_point_u = shapes[shapes.length-1].centerU
         chosen_point_v = shapes[shapes.length-1].centerV
+        odczytAdmitancji = shapes[shapes.length-1].odczytAdmitancji
         setAllImpedanceVariables(chosen_point_u,chosen_point_v)
 
 
@@ -229,10 +230,14 @@ function updateOutputTextbox() {
                     txt +=" | " + nazwaPrzesuniecia(nextshape.izolinia) +" "+ howMuchChanges(shape,nextdot, nextshape.izolinia, nextshape.clockwise) + "\n"
                     txt += " V \n"
                 } else if ((shape.centerU = -nextshape.centerU)&&(shape.centerV = -nextshape.centerV)){//kropka za kropką jest tylko w przypadku odbicia
-                    
-                    
+
                     txt += " | \n"
-                    txt +=" | " + "Z ←→ Y" + "\n"
+                    // txt +=" | " + "Z ←→ Y" + "\n"
+                    if (!shape.odczytAdmitancji && nextshape.odczytAdmitancji) {
+                        txt +=" | " + "Z → Y" + "\n"
+                    } else {
+                        txt +=" | " + "Y → Z" + "\n"
+                    }
                     txt += " V \n"
                 }
             }

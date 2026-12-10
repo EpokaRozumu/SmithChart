@@ -59,12 +59,13 @@ function handleArcDrawingUI(mu, mv) {
             beginning = get_angle(chosen_point_u,chosen_point_v,narzedzie_edycji,mouseArc.radius)
             if (narzedzie_edycji == ODBICIE) {
                 odczytAdmitancji = !odczytAdmitancji
+                drawing_state = CHOOSING_TOOL;
+                narzedzie_edycji = NIE_WYBRANO_NARZEDZIA
                 shapes.push(new Dot(-chosen_point_u, -chosen_point_v))
                 chosen_point_u =-chosen_point_u
                 chosen_point_v = -chosen_point_v
                 setAllImpedanceVariables(chosen_point_u,chosen_point_v)
-                drawing_state = CHOOSING_TOOL;
-                narzedzie_edycji = NIE_WYBRANO_NARZEDZIA
+
                 return
             }
             if (narzedzie_edycji==EDYCJA_IZOREZYSTANCJI || narzedzie_edycji==EDYCJA_IZOKONDUKTANCJI || narzedzie_edycji==EDYCJA_WYDLUZANIA) {
