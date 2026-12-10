@@ -109,6 +109,7 @@ const CHOOSING_END = "Kliknij, by zaznaczyć koniec krzywej";
 var drawing_state = CHOOSING_TOOL ;
 
 var odczytAdmitancji = false;
+var kolorAdmitancji = "DodgerBlue"
 var r = 0.5;
 var reactance = 0.5;
 var g = 0.5;

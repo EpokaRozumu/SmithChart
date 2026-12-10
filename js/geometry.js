@@ -8,7 +8,7 @@ class Shape {
     draw() {
         // console.log("Próba narysowania obiektu klasy Shape");
         if (this.odczytAdmitancji) {
-            ctx.strokeStyle = 'cyan'
+            ctx.strokeStyle = kolorAdmitancji
         } else {
             ctx.strokeStyle = 'red'
         }
