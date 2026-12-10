@@ -72,6 +72,17 @@ function snapUVToGrid(u,v) {
         return intersections[1]
     }
 }
+function snapUVtoCircle(u,v){
+    //do koła jednostkowej konduktancji
+    let circle = okragIzokonduktancji(1)
+    intersections = circleIntersections(circle.u, circle.v, circle.radius,mouseArc.centerU, mouseArc.centerV, mouseArc.radius)
+    
+    if (dist(intersections[0].u, intersections[0].v,u,v) < dist(intersections[1].u, intersections[1].v,u,v) ) {
+        return intersections[0]
+    } else {
+        return intersections[1]
+    }
+}
 function drawSmithChart() {
     ctx.strokeStyle = "orange";
     ctx.lineWidth=0.8
