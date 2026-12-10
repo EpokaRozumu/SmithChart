@@ -307,7 +307,11 @@ function howMuchChanges(dot, nextdot, narzedzie_edycji, clockwise=true) {
 }
 function ustawNarzedzieEdycji(narzedzie) {
     narzedzie_edycji = narzedzie;
-
+    if (narzedzie_edycji==EDYCJA_IZOREZYSTANCJI || narzedzie_edycji==EDYCJA_IZOKONDUKTANCJI || narzedzie_edycji==EDYCJA_WYDLUZANIA) {
+        drawing_state = CHOOSING_DIRECTION
+    } else if (narzedzie_edycji==EDYCJA_IZOSUSCEPTANCJI || narzedzie_edycji==EDYCJA_IZOREAKTANCJI){
+        drawing_state = CHOOSING_END
+    }
 }
 
 function drawArc(a,lineWidth=3, arrow=true) {
