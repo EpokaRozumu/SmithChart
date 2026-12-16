@@ -53,7 +53,7 @@ const aktualnaZmiana = document.getElementById("aktualnaZmiana")
 
 const ctx = canvas.getContext("2d");
 document.addEventListener("mousemove",mouseMoveHandler);
-canvas.addEventListener("mousedown", mouseDownHandler);//TODO: BUG, klikanie poza
+canvas.addEventListener("mousedown", mouseDownHandler);
 document.addEventListener("keydown", function(event) {
     if (event.ctrlKey && event.key.toLowerCase() === "z") {
         event.preventDefault();
